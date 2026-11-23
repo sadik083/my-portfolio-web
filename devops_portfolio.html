@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Sadik Hasan — CS Student | AI Automation, DevOps &amp; Cloud</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Md Sadik Hasan — Computer Science student and beginner developer focusing on AI Automation, DevOps practices, and Cloud fundamentals."
+  />
+
+  <!-- Google Fonts: Inter (UI & Body) and JetBrains Mono (Code, Terminal, Badges & Brand Handle) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B1120',
+            surface: '#111827',
+            elevated: '#151F32',
+            ink: '#F8FAFC',
+            muted: '#94A3B8',
+            accent: '#38BDF8',
+            indigoAccent: '#818CF8',
+            status: '#34D399',
+            line: 'rgba(148, 163, 184, 0.14)',
+            'line-strong': '#1E293B',
+            'line-hover': 'rgba(56, 189, 248, 0.42)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lightweight Custom CSS: Organic Profile Frame, Orbital Node Ring, Scroll Reveals & Reduced Motion -->
+  <style>
+    /* Subtle dark tech dot-grid accent for the Hero background */
+    .hero-grid-bg {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+      background-size: 26px 26px;
+    }
+
+    /* Sculpted organic blob shape with ultra-gentle morph */
+    @keyframes organicMorph {
+      0%, 100% {
+        border-radius: 58% 42% 54% 46% / 46% 56% 44% 54%;
+      }
+      33% {
+        border-radius: 52% 48% 46% 54% / 54% 44% 56% 46%;
+      }
+      66% {
+        border-radius: 46% 54% 58% 42% / 48% 52% 48% 52%;
+      }
+    }
+
+    /* Smooth slow rotation for gradient border & orbital tracks */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes slowSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Soft ambient glow breathing */
+    @keyframes softGlowPulse {
+      0%, 100% { opacity: 0.42; transform: scale(0.98); }
+      50% { opacity: 0.72; transform: scale(1.03); }
+    }
+
+    /* Terminal blinking cursor */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Gentle pulsing live status ring */
+    @keyframes statusPing {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    .profile-blob-shell {
+      border-radius: 58% 42% 54% 46% / 46% 56% 44% 54%;
+      animation: organicMorph 14s ease-in-out infinite;
+    }
+
+    .profile-conic-ring {
+      background: conic-gradient(
+        from 0deg,
+        rgba(56, 189, 248, 0.9),
+        rgba(129, 140, 248, 0.75),
+        rgba(52, 211, 153, 0.8),
+        rgba(56, 189, 248, 0.25),
+        rgba(56, 189, 248, 0.9)
+      );
+      animation: slowSpin 16s linear infinite;
+    }
+
+    .orbit-track-outer {
+      animation: slowSpin 26s linear infinite;
+    }
+
+    .orbit-track-inner {
+      animation: slowSpinReverse 20s linear infinite;
+    }
+
+    .profile-ambient-glow {
+      animation: softGlowPulse 6.5s ease-in-out infinite;
+    }
+
+    .terminal-cursor {
+      animation: cursorBlink 1.15s step-end infinite;
+    }
+
+    .status-pulse-ring {
+      animation: statusPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Lightweight Scroll-Reveal Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 70ms; }
+    .reveal-delay-2 { transition-delay: 140ms; }
+    .reveal-delay-3 { transition-delay: 210ms; }
+
+    /* Restrained Hover Lift for Cards & Interactive Pills */
+    .hover-lift {
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Smooth Accessible Modal Fade & Scale */
+    .modal-backdrop {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .modal-backdrop.is-open {
+      opacity: 1;
+    }
+    .modal-panel {
+      opacity: 0;
+      transform: scale(0.96) translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.is-open .modal-panel {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Active Navigation Highlight */
+    .nav-link.is-active {
+      color: #38BDF8;
+      background-color: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Respect Reduced-Motion Accessibility Preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .profile-blob-shell,
+      .profile-conic-ring,
+      .orbit-track-outer,
+      .orbit-track-inner,
+      .profile-ambient-glow,
+      .terminal-cursor,
+      .status-pulse-ring {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .hover-lift,
+      .hover-lift:hover,
+      .modal-backdrop,
+      .modal-panel {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+
+  <!-- ===== ADDED: extra animation layer (CSS) ===== -->
+  <style id="fx-animations">
+/* =====================================================================
+   EXTRA ANIMATION LAYER (additive only - no existing markup/CSS edited)
+   Everything lives inside no-preference so reduced-motion users are safe.
+   ===================================================================== */
+:root { --boot: 0s; }
+html.is-booting { --boot: 1.25s; }
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- 1. Boot screen (pure CSS, auto-hides itself) ---------- */
+  html.is-booting body::before {
+    content: "";
+    position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+    background:
+      linear-gradient(90deg, #38BDF8, #818CF8, #34D399) center calc(50% + 34px) / 0 2px no-repeat,
+      #0B1120;
+    animation: fxBootBar 1.05s cubic-bezier(.22,1,.36,1) .12s both,
+               fxBootOut .55s ease 1.25s forwards;
+  }
+  html.is-booting body::after {
+    content: ">_ sadik.hasan";
+    position: fixed; left: 50%; top: 50%; z-index: 1001; pointer-events: none;
+    translate: -50% -50%; width: max-content; white-space: nowrap;
+    font: 600 22px "JetBrains Mono", ui-monospace, monospace;
+    color: #38BDF8; text-shadow: 0 0 18px rgba(56,189,248,.55);
+    animation: fxBootType .8s steps(14) .15s backwards,
+               fxBootOut .45s ease 1.2s forwards;
+  }
+  @keyframes fxBootBar { from { background-size: 0 2px, auto; } to { background-size: 220px 2px, auto; } }
+  @keyframes fxBootType { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes fxBootOut { to { opacity: 0; visibility: hidden; } }
+
+  /* ---------- 2. Living background: aurora + code glyph canvas ---------- */
+  html::before, html::after {
+    content: ""; position: fixed; z-index: -1; pointer-events: none;
+    width: 62vmax; height: 62vmax; will-change: transform;
+  }
+  html::before {
+    left: -22vmax; top: -22vmax;
+    background: radial-gradient(circle, rgba(56,189,248,.14), transparent 62%);
+    animation: fxAuroraA 24s ease-in-out infinite alternate;
+  }
+  html::after {
+    right: -24vmax; bottom: -24vmax;
+    background: radial-gradient(circle, rgba(129,140,248,.15), rgba(52,211,153,.05) 45%, transparent 64%);
+    animation: fxAuroraB 30s ease-in-out infinite alternate;
+  }
+  @keyframes fxAuroraA { to { transform: translate(30vmax, 22vmax) scale(1.25); } }
+  @keyframes fxAuroraB { to { transform: translate(-28vmax, -20vmax) scale(1.2); } }
+
+  .fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+  .hero-grid-bg { animation: fxGridDrift 28s linear infinite; }
+  @keyframes fxGridDrift { to { background-position: 26px 26px; } }
+
+  /* ---------- 3. Scroll progress, cursor glow, sticky header ---------- */
+  .fx-progress {
+    position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none;
+    transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #34D399);
+    box-shadow: 0 0 14px rgba(56,189,248,.7);
+  }
+  .fx-cursor-glow {
+    position: fixed; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px;
+    z-index: 30; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(56,189,248,.13), rgba(129,140,248,.06) 40%, transparent 68%);
+    transition: opacity .5s ease; will-change: transform;
+  }
+  .fx-cursor-glow.is-on { opacity: 1; }
+  header.fx-scrolled { box-shadow: 0 10px 34px -10px rgba(0,0,0,.65), 0 1px 0 rgba(56,189,248,.18); }
+  header { transition: box-shadow .4s ease; animation: fxDrop .8s cubic-bezier(.22,1,.36,1) var(--boot) backwards; }
+  @keyframes fxDrop { from { opacity: 0; translate: 0 -100%; } }
+
+  /* ---------- 4. Navigation ---------- */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, #38BDF8, #818CF8);
+    transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-link:hover::after, .nav-link.is-active::after { transform: scaleX(1); }
+  header a[href="#top"] > span:first-child { display: inline-block; animation: fxBrandBlink 2.4s ease-in-out infinite; }
+  @keyframes fxBrandBlink { 0%,100% { opacity: 1; text-shadow: 0 0 10px rgba(56,189,248,.8); } 50% { opacity: .45; text-shadow: none; } }
+
+  /* ---------- 5. Hero entrance choreography ---------- */
+  .hero-grid-bg .lg\:col-span-7 > * { animation: fxHeroIn .95s cubic-bezier(.22,1,.36,1) backwards; }
+  .hero-grid-bg .lg\:col-span-7 > :nth-child(1) { animation-delay: calc(var(--boot) + .05s); }
+  .hero-grid-bg .lg\:col-span-7 > :nth-child(2) { animation-delay: calc(var(--boot) + .18s); }
+  .hero-grid-bg .lg\:col-span-7 > :nth-child(3) { animation-delay: calc(var(--boot) + .32s); }
+  .hero-grid-bg .lg\:col-span-7 > :nth-child(4) { animation-delay: calc(var(--boot) + .46s); }
+  .hero-grid-bg .lg\:col-span-7 > :nth-child(5) { animation-delay: calc(var(--boot) + .60s); }
+  @keyframes fxHeroIn { from { opacity: 0; translate: 0 34px; filter: blur(10px); } }
+
+  .hero-grid-bg .lg\:col-span-5 > :nth-child(1) {
+    animation: fxFloatY 7s ease-in-out infinite,
+               fxPopIn 1.2s cubic-bezier(.34,1.56,.64,1) calc(var(--boot) + .25s) backwards;
+  }
+  .hero-grid-bg .lg\:col-span-5 > :nth-child(2) {
+    animation: fxFloatY 9s ease-in-out -3s infinite,
+               fxSlideLeft 1s cubic-bezier(.22,1,.36,1) calc(var(--boot) + .55s) backwards;
+  }
+  @keyframes fxFloatY { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+  @keyframes fxPopIn { from { opacity: 0; scale: .55; rotate: -12deg; filter: blur(8px); } }
+  @keyframes fxSlideLeft { from { opacity: 0; translate: 60px 0; filter: blur(8px); } }
+
+  /* Headline accent flows with the theme colours */
+  .hero-grid-bg h1 .text-accent {
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #34D399, #38BDF8);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: fxGradientFlow 6s linear infinite;
+  }
+  @keyframes fxGradientFlow { to { background-position: 300% 0; } }
+
+  /* Primary CTA pulse + bouncing arrow */
+  .hero-grid-bg a[href="#projects"].hover-lift { animation: fxCtaGlow 2.8s ease-in-out infinite; }
+  @keyframes fxCtaGlow {
+    0%,100% { box-shadow: 0 10px 15px -3px rgba(56,189,248,.15), 0 0 0 0 rgba(56,189,248,.45); }
+    60%     { box-shadow: 0 10px 15px -3px rgba(56,189,248,.15), 0 0 0 14px rgba(56,189,248,0); }
+  }
+  .hero-grid-bg a[href="#projects"].hover-lift svg { animation: fxArrowBounce 1.5s ease-in-out infinite; }
+  @keyframes fxArrowBounce { 0%,100% { translate: 0 -2px; } 50% { translate: 0 4px; } }
+  .fx-mag { transition: translate .3s cubic-bezier(.22,1,.36,1), transform .22s ease, border-color .22s ease,
+                        background-color .22s ease, box-shadow .22s ease; }
+
+  /* Terminal types itself */
+  .hero-grid-bg .font-mono.text-xs > p:first-child {
+    width: fit-content;
+    animation: fxTypeIn 1s steps(18) calc(var(--boot) + 1s) backwards;
+  }
+  @keyframes fxTypeIn { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  .hero-grid-bg .space-y-1 > p { animation: fxTermLine .55s ease backwards; animation-delay: calc(var(--boot) + 2s + var(--n, 0) * .2s); }
+  @keyframes fxTermLine { from { opacity: 0; translate: -12px 0; } }
+  .hero-grid-bg .font-mono.text-xs > p:last-child { animation: fxTermLine .6s ease calc(var(--boot) + 3.4s) backwards; }
+
+  /* ---------- 6. Scroll reveals (stronger, with variants) ---------- */
+  .reveal.is-visible { animation: fxReveal .95s cubic-bezier(.22,1,.36,1) backwards; }
+  .reveal.is-visible.reveal-delay-1 { animation-delay: .08s; }
+  .reveal.is-visible.reveal-delay-2 { animation-delay: .16s; }
+  .reveal.is-visible.reveal-delay-3 { animation-delay: .24s; }
+  @keyframes fxReveal {
+    from { opacity: 0; translate: var(--rx, 0px) var(--ry, 46px); scale: .94; filter: blur(10px); }
+  }
+  /* section titles: gradient underline that draws itself */
+  .reveal h2::after {
+    content: ""; display: block; height: 3px; width: 0; margin-top: .65rem; border-radius: 3px;
+    background: linear-gradient(90deg, #38BDF8, #818CF8, #34D399);
+    transition: width 1s cubic-bezier(.22,1,.36,1) .35s;
+  }
+  .reveal.is-visible h2::after { width: 4.75rem; }
+  .reveal.is-visible > p.font-mono.uppercase { animation: fxTrackIn 1s cubic-bezier(.22,1,.36,1) .1s backwards; }
+  @keyframes fxTrackIn { from { opacity: 0; letter-spacing: .7em; } }
+
+  /* chips / tags pop in one after another */
+  .reveal.is-visible .flex-wrap > span {
+    animation: fxChipPop .6s cubic-bezier(.34,1.56,.64,1) backwards;
+    animation-delay: calc(.3s + var(--n, 0) * 70ms);
+  }
+  @keyframes fxChipPop { from { opacity: 0; scale: .5; translate: 0 14px; } }
+  /* roadmap list items slide in */
+  .reveal.is-visible ul > li { animation: fxLiIn .65s cubic-bezier(.22,1,.36,1) backwards; animation-delay: calc(.35s + var(--n, 0) * 110ms); }
+  @keyframes fxLiIn { from { opacity: 0; translate: -22px 0; } }
+
+  /* ---------- 7. Icons that feel alive ---------- */
+  .h-10.w-10.rounded-xl, .h-9.w-9.rounded-lg { animation: fxIconFloat 4.5s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  @keyframes fxIconFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -3.5px; } }
+  .hover-lift:hover svg:not(.status-pulse-ring) { animation: fxWiggle .75s ease; }
+  @keyframes fxWiggle {
+    0% { rotate: 0deg; scale: 1; } 30% { rotate: -14deg; scale: 1.22; }
+    60% { rotate: 9deg; scale: 1.1; } 100% { rotate: 0deg; scale: 1; }
+  }
+  span.h-1\.5.w-1\.5.rounded-full, section span.h-2.w-2.rounded-full.relative { animation: fxDot 2.2s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+  @keyframes fxDot { 0%,100% { opacity: 1; scale: 1; } 50% { opacity: .4; scale: 1.45; } }
+
+  /* badges get a soft passing sheen */
+  span.rounded-full.border.font-mono {
+    background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.14) 50%, transparent 65%);
+    background-size: 260% 100%; background-repeat: no-repeat; background-position: 160% 0;
+    animation: fxSheen 4s ease-in-out infinite; animation-delay: var(--sd, 0s);
+  }
+  @keyframes fxSheen { 0%,55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+
+  /* ---------- 8. Cards, chips & footer hover life ---------- */
+  .hover-lift:hover {
+    background-image: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(56,189,248,.13), transparent 62%);
+    box-shadow: 0 18px 40px -18px rgba(56,189,248,.35);
+  }
+  section .flex-wrap > span {
+    transition: translate .25s cubic-bezier(.34,1.56,.64,1), scale .25s cubic-bezier(.34,1.56,.64,1),
+                box-shadow .25s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
+  }
+  section .flex-wrap > span:hover { translate: 0 -3px; scale: 1.06; box-shadow: 0 10px 22px -10px rgba(56,189,248,.55); }
+  section .flex-wrap > span svg { transition: rotate .6s cubic-bezier(.34,1.56,.64,1); }
+  section .flex-wrap > span:hover svg { rotate: 360deg; }
+  footer a svg, footer a { transition: rotate .35s cubic-bezier(.34,1.56,.64,1), scale .35s cubic-bezier(.34,1.56,.64,1), color .2s ease; }
+  footer a:hover svg { rotate: -10deg; scale: 1.25; }
+
+  /* ---------- 9. Modal gets a springier open ---------- */
+  .modal-panel { transition: opacity .25s ease, transform .5s cubic-bezier(.34,1.56,.64,1); }
+  .modal-backdrop.is-open #modal-tags > span { animation: fxChipPop .55s cubic-bezier(.34,1.56,.64,1) backwards; animation-delay: calc(.2s + var(--n, 0) * 70ms); }
+
+  /* ---------- 10. Click burst ring ---------- */
+  .fx-ring {
+    position: fixed; z-index: 70; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+    border: 2px solid rgba(56,189,248,.85); pointer-events: none; animation: fxRing .7s ease-out forwards;
+  }
+  @keyframes fxRing { to { transform: scale(7); opacity: 0; border-color: rgba(129,140,248,0); } }
+}
+  </style>
+  <script>document.documentElement.classList.add("is-booting");</script>
+</head>
+
+<body id="top" class="bg-obsidian text-ink font-sans antialiased selection:bg-accent/25 selection:text-ink overflow-x-hidden">
+
+  <!-- =========================================================================
+       SELF-CONTAINED INLINE SVG ICON SPRITE SHEET
+       Works 100% offline with crisp rendering for all social & developer icons.
+       ========================================================================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;" aria-hidden="true">
+    <!-- Social & Contact Platform Icons -->
+    <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </symbol>
+
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </symbol>
+
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.031 2C6.508 2 2.015 6.493 2.015 12.016c0 1.766.461 3.49 1.337 5.012L2 22l5.106-1.339a9.97 9.97 0 004.925 1.298h.004c5.522 0 10.015-4.494 10.015-10.017A9.953 9.953 0 0019.115 4.93 9.956 9.956 0 0012.031 2zm5.822 14.236c-.244.687-1.425 1.314-1.969 1.396-.503.076-1.142.108-1.844-.115-.426-.135-.972-.316-1.669-.617-2.936-1.268-4.854-4.235-5-4.43-.146-.195-1.193-1.588-1.193-3.03 0-1.441.755-2.15 1.023-2.443.268-.293.585-.366.78-.366.195 0 .39.002.561.01.18.009.422-.068.66.504.244.585.829 2.025.902 2.172.073.146.122.317.024.512-.098.195-.146.317-.293.488-.146.17-.308.381-.439.512-.146.146-.299.305-.129.598.171.293.758 1.25 1.628 2.026 1.119.998 2.062 1.307 2.355 1.454.293.146.463.122.634-.073.171-.195.731-.854.927-1.147.195-.293.39-.244.658-.146.268.098 1.707.805 2 .951.293.146.488.22.561.342.073.122.073.708-.171 1.395z" />
+    </symbol>
+
+    <symbol id="icon-facebook" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 12.061C22 6.505 17.523 2 12 2S2 6.505 2 12.061c0 5.022 3.657 9.184 8.438 9.939v-7.03h-2.54v-2.909h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.57v1.888h2.773l-.443 2.908h-2.33V22c4.78-.755 8.437-4.917 8.437-9.939z" />
+    </symbol>
+
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2.2" />
+      <path d="M3.5 7l8.5 6 8.5-6" />
+    </symbol>
+
+    <!-- Software, Language & Tech Tool Icons -->
+    <symbol id="icon-python" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c-2.8 0-4 1.1-4 3v2.5h5v1H6.5C4.5 9.5 3 10.9 3 13.5s1.3 4 3.5 4H8v-2.2c0-1.7 1.3-3 3-3h4c1.4 0 2.5-1.1 2.5-2.5V6c0-1.9-1.6-3-5.5-3z" />
+      <path d="M12 21c2.8 0 4-1.1 4-3v-2.5h-5v-1h6.5c2 0 3.5-1.4 3.5-4s-1.3-4-3.5-4H16v2.2c0 1.7-1.3 3-3 3H9c-1.4 0-2.5 1.1-2.5 2.5V18c0 1.9 1.6 3 5.5 3z" />
+      <circle cx="9.8" cy="5.8" r="0.7" fill="currentColor" stroke="none" />
+      <circle cx="14.2" cy="18.2" r="0.7" fill="currentColor" stroke="none" />
+    </symbol>
+
+    <symbol id="icon-linux" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M7.5 9.5l3 2.5-3 2.5" />
+      <path d="M12.5 14.5h4" />
+    </symbol>
+
+    <symbol id="icon-docker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="9" width="3" height="2.6" rx="0.4" />
+      <rect x="10" y="9" width="3" height="2.6" rx="0.4" />
+      <rect x="14" y="9" width="3" height="2.6" rx="0.4" />
+      <rect x="10" y="5.5" width="3" height="2.6" rx="0.4" />
+      <path d="M3 13.2h14.8c1.1 0 2-.5 2.6-1.4.4.8.4 1.8-.2 2.9-1.2 2.4-3.8 4.1-7.8 4.1-5.1 0-8.6-2.2-9.4-5.6z" />
+    </symbol>
+
+    <symbol id="icon-n8n" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5.5" cy="12" r="2.3" />
+      <circle cx="12" cy="7" r="2.3" />
+      <circle cx="12" cy="17" r="2.3" />
+      <circle cx="18.5" cy="12" r="2.3" />
+      <path d="M7.6 10.6l2.4-2.1M7.6 13.4l2.4 2.1M14.1 8.5l2.4 2.1M14.1 15.5l2.4-2.1" />
+    </symbol>
+
+    <symbol id="icon-ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" />
+      <path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+    </symbol>
+
+    <symbol id="icon-prompt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a8 8 0 01-8 8H6l-3 2 1.2-3.6A8 8 0 1121 12z" />
+      <path d="M9.5 10.5l2 1.5-2 1.5M13.5 13.5h2" />
+    </symbol>
+
+    <symbol id="icon-agent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="7" width="16" height="12" rx="3" />
+      <path d="M12 7V4M9.5 4h5" />
+      <circle cx="9.2" cy="12.8" r="1.1" fill="currentColor" stroke="none" />
+      <circle cx="14.8" cy="12.8" r="1.1" fill="currentColor" stroke="none" />
+      <path d="M9.5 16h5" />
+    </symbol>
+
+    <symbol id="icon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.5 19h11a4 4 0 00.6-7.95A5.5 5.5 0 007.4 9.5 4.2 4.2 0 006.5 19z" />
+    </symbol>
+
+    <symbol id="icon-cicd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 11a8 8 0 00-14.5-4.5L4 8" />
+      <path d="M4 4v4h4" />
+      <path d="M4 13a8 8 0 0014.5 4.5L20 16" />
+      <path d="M20 20v-4h-4" />
+    </symbol>
+
+    <symbol id="icon-actions" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.5" />
+      <polygon points="10,8.8 16,12 10,15.2" fill="currentColor" stroke="none" />
+    </symbol>
+
+    <symbol id="icon-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7" cy="6" r="2.2" />
+      <circle cx="7" cy="18" r="2.2" />
+      <circle cx="17" cy="10" r="2.2" />
+      <path d="M7 8.2v7.6M17 12.2c0 2.5-2 3.8-10 3.8" />
+    </symbol>
+
+    <symbol id="icon-vscode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16.5 3.5L20 5.3v13.4l-3.5 1.8L8.5 13l-3.2 2.4L4 14.3V9.7l1.3-1.1L8.5 11l8-7.5z" />
+      <path d="M16.5 8v8" />
+    </symbol>
+
+    <symbol id="icon-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 17l6-6-6-6" />
+      <path d="M12 19h8" />
+    </symbol>
+
+    <symbol id="icon-api" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 5C6.5 5 6 5.8 6 7v3c0 1.2-.8 2-2 2 1.2 0 2 .8 2 2v3c0 1.2.5 2 2 2" />
+      <path d="M16 5c1.5 0 2 .8 2 2v3c0 1.2.8 2 2 2-1.2 0-2 .8-2 2v3c0 1.2-.5 2-2 2" />
+      <circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none" />
+    </symbol>
+
+    <symbol id="icon-htmlcss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 8l-4 4 4 4" />
+      <path d="M16 8l4 4-4 4" />
+      <path d="M13.5 5.5l-3 13" />
+    </symbol>
+
+    <symbol id="icon-postman" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 3L10 14" />
+      <path d="M21 3l-7 18-4-7-7-4 18-7z" />
+    </symbol>
+
+    <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17L17 7M9 7h8v8" />
+    </symbol>
+
+    <symbol id="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="11" height="11" rx="2" />
+      <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+    </symbol>
+
+    <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 13l4 4L19 7" />
+    </symbol>
+  </svg>
+
+  <!-- =========================================================================
+       NAVIGATION BAR (Sticky Glassmorphic + Quick-Access GitHub + Mobile Drawer)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-line bg-obsidian/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Handle -->
+      <a
+        href="#top"
+        class="inline-flex items-center gap-2 rounded-lg font-mono text-sm font-semibold tracking-tight text-ink transition-colors hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/60"
+      >
+        <span class="text-accent">&gt;_</span>
+        <span>sadik.hasan</span>
+      </a>
+
+      <!-- Desktop Navigation Links + Quick-Access GitHub -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1">
+        <a href="#about" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink">About</a>
+        <a href="#skills" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink">Skills</a>
+        <a href="#projects" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink">Projects</a>
+        <a href="#roadmap" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink">Roadmap</a>
+        <a href="#contact" class="nav-link rounded-lg px-3.5 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-ink">Contact</a>
+
+        <span class="mx-1.5 h-4 w-px bg-line" aria-hidden="true"></span>
+
+        <!-- Understated Quick-Access GitHub Link (Primary Technical) -->
+        <a
+          href="https://github.com/sadik083"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile (opens in new tab)"
+          title="GitHub — Code, Scripts & Labs"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition-colors hover:border-line-hover hover:bg-elevated hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/60"
+        >
+          <svg class="h-4 w-4 text-accent" aria-hidden="true"><use href="#icon-github"></use></svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Actions (Quick GitHub Icon + Hamburger Button) -->
+      <div class="flex items-center gap-2 md:hidden">
+        <a
+          href="https://github.com/sadik083"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          class="inline-flex items-center justify-center rounded-lg border border-line bg-surface p-2.5 text-slate-200 transition-colors hover:border-line-hover hover:text-accent"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="inline-flex items-center justify-center rounded-lg border border-line bg-surface p-2.5 text-muted transition-colors hover:border-line-hover hover:text-ink focus:outline-none focus:ring-2 focus:ring-accent/60"
+        >
+          <svg id="menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav
+      id="mobile-menu"
+      aria-label="Mobile Navigation"
+      class="hidden border-t border-line bg-surface/95 px-4 pb-5 pt-3 md:hidden"
+    >
+      <div class="flex flex-col space-y-1.5">
+        <a href="#about" class="mobile-nav-link rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-ink">About</a>
+        <a href="#skills" class="mobile-nav-link rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-ink">Skills</a>
+        <a href="#projects" class="mobile-nav-link rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-ink">Projects</a>
+        <a href="#roadmap" class="mobile-nav-link rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-ink">Roadmap</a>
+        <a href="#contact" class="mobile-nav-link rounded-lg px-4 py-3 text-sm font-medium text-muted transition-colors hover:bg-elevated hover:text-ink">Contact</a>
+        <a
+          href="https://github.com/sadik083"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mobile-nav-link mt-1 inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-elevated px-4 py-3 font-mono text-xs font-medium text-accent transition-colors hover:border-line-hover"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+          <span>github.com/sadik083</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         1. HERO SECTION (Intro + Quick-Access Links | Organic Profile + Terminal)
+         ========================================================================= -->
+    <section class="hero-grid-bg relative border-b border-line">
+      <!-- Subtle top ambient gradient glow -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent/[0.06] via-indigoAccent/[0.03] to-transparent"
+      ></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+          <!-- Left Column: Intro Copy, CTAs & Quick-Access Row -->
+          <div class="lg:col-span-7">
+            <!-- Active Learning Status Pill -->
+            <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/90 px-3.5 py-1.5 font-mono text-xs text-muted backdrop-blur-sm">
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="status-pulse-ring absolute inline-flex h-full w-full rounded-full bg-status"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-status"></span>
+              </span>
+              <span>Open to Learning, Labs &amp; Collaborations</span>
+            </div>
+
+            <!-- Main Headline -->
+            <h1 class="text-3xl font-bold tracking-tight text-ink sm:text-5xl sm:leading-[1.12]">
+              Exploring &amp; building practical solutions in
+              <span class="text-accent">AI Automation</span>,
+              DevOps &amp; Cloud.
+            </h1>
+
+            <!-- Concise Authentic Subtitle -->
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+              Hi, I&rsquo;m <span class="font-semibold text-ink">Md Sadik Hasan</span> &mdash; a Computer Science student and beginner developer learning step by step to automate workflows with Python and AI tools, practice core DevOps habits, and understand cloud infrastructure from the ground up.
+            </p>
+
+            <!-- Primary & Secondary CTA Buttons -->
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <a
+                href="#projects"
+                class="hover-lift inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-sm font-semibold text-obsidian shadow-lg shadow-accent/15 hover:bg-sky-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-obsidian"
+              >
+                <span>View Projects</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </a>
+
+              <a
+                href="#contact"
+                class="hover-lift inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-6 py-3.5 text-sm font-semibold text-ink hover:border-line-hover hover:bg-elevated focus:outline-none focus:ring-2 focus:ring-accent/60"
+              >
+                <span>Contact Me</span>
+              </a>
+            </div>
+
+            <!-- Role-Based Quick-Access Technical & Connect Row -->
+            <div class="mt-7 border-t border-line pt-6">
+              <p class="mb-3 font-mono text-[11px] uppercase tracking-wider text-muted">
+                Quick Access &middot; Code &amp; Connect
+              </p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Primary Technical: GitHub -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Primary Technical: Code, Scripts, AI Workflows & DevOps Labs"
+                  class="hover-lift inline-flex items-center gap-2 rounded-xl border border-accent/35 bg-elevated px-3.5 py-2 font-mono text-xs font-medium text-ink hover:border-accent/70 hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/60"
+                >
+                  <svg class="h-4 w-4 text-accent" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>github.com/sadik083</span>
+                  <span class="hidden rounded bg-accent/15 px-1.5 py-0.5 text-[10px] text-accent sm:inline">Code &amp; Labs</span>
+                </a>
+
+                <!-- Professional: LinkedIn -->
+                <a
+                  href="https://www.linkedin.com/in/md-sadik-hasan-993923418/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="LinkedIn — Networking & Academic Milestones"
+                  class="hover-lift inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 font-mono text-xs font-medium text-slate-200 hover:border-sky-400/50 hover:text-sky-300 focus:outline-none focus:ring-2 focus:ring-accent/60"
+                >
+                  <svg class="h-4 w-4 text-sky-400" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <!-- Direct: Email -->
+                <a
+                  href="mailto:sadikhasan11122@gmail.com"
+                  title="Email Md Sadik Hasan"
+                  class="hover-lift inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 font-mono text-xs font-medium text-slate-200 hover:border-accent/50 hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/60"
+                >
+                  <svg class="h-4 w-4 text-accent" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                  <span>Email</span>
+                </a>
+
+                <!-- Add future quick-access links here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Sculpted Organic Profile Frame + Terminal profile.json Card -->
+          <div class="flex flex-col items-center gap-6 lg:col-span-5">
+
+            <!-- Sculpted Organic Profile Photo with Orbital/Node Ring Animation -->
+            <div class="flex flex-col items-center">
+              <div class="relative flex h-56 w-56 items-center justify-center sm:h-64 sm:w-64">
+                <!-- Soft Ambient Glow Pulse -->
+                <div
+                  aria-hidden="true"
+                  class="profile-ambient-glow pointer-events-none absolute inset-4 rounded-full bg-gradient-to-tr from-accent/25 via-indigoAccent/20 to-status/20 blur-2xl"
+                ></div>
+
+                <!-- Outer Concentric Orbital Track with AI Automation & DevOps Nodes -->
+                <div
+                  aria-hidden="true"
+                  class="orbit-track-outer pointer-events-none absolute inset-0 rounded-full border border-dashed border-slate-600/40"
+                >
+                  <!-- Sky-Cyan Node (AI Automation) -->
+                  <span
+                    class="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_12px_rgba(56,189,248,0.85)]"
+                  ></span>
+                  <!-- Indigo Node (DevOps) -->
+                  <span
+                    class="absolute -bottom-1 left-1/4 h-2.5 w-2.5 rounded-full bg-indigoAccent shadow-[0_0_10px_rgba(129,140,248,0.85)]"
+                  ></span>
+                </div>
+
+                <!-- Inner Reverse Orbital Track with Cloud Node -->
+                <div
+                  aria-hidden="true"
+                  class="orbit-track-inner pointer-events-none absolute inset-3.5 rounded-full border border-slate-700/45"
+                >
+                  <!-- Emerald Node (Cloud) -->
+                  <span
+                    class="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-status shadow-[0_0_10px_rgba(52,211,153,0.85)]"
+                  ></span>
+                </div>
+
+                <!-- Sculpted Organic Frame + Slow Rotating Conic Gradient Ring -->
+                <div class="profile-blob-shell relative h-44 w-44 overflow-hidden p-[3px] shadow-2xl shadow-black/50 sm:h-48 sm:w-48">
+                  <div
+                    aria-hidden="true"
+                    class="profile-conic-ring absolute -inset-6"
+                  ></div>
+
+                  <!-- Dark Inner Gap + Photo Container -->
+                  <div class="profile-blob-shell relative flex h-full w-full items-center justify-center overflow-hidden bg-obsidian p-[3px]">
+                    <div class="profile-blob-shell relative flex h-full w-full items-center justify-center overflow-hidden bg-surface">
+                      <!--
+                        CUSTOMIZE: Save your portrait photo as "portfolio.jpg" in the same folder
+                        as index.html. If portfolio.jpg is not found yet, it smoothly falls back
+                        to the dark-tech MSH SVG monogram below without showing a broken image.
+                      -->
+                      <img
+                        id="profile-photo"
+                        src="portfolio.jpg"
+                        alt="Md Sadik Hasan"
+                        class="h-full w-full object-cover object-center"
+                        onerror="this.classList.add('hidden'); document.getElementById('profile-fallback-avatar').classList.remove('hidden');"
+                      />
+
+                      <!-- Embedded Dark-Tech Monogram Fallback Avatar (Shown cleanly if portfolio.jpg is absent) -->
+                      <div
+                        id="profile-fallback-avatar"
+                        class="hidden flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-elevated via-surface to-obsidian text-center"
+                        role="img"
+                        aria-label="Md Sadik Hasan monogram avatar"
+                      >
+                        <svg class="h-full w-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="mshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stop-color="#38BDF8" />
+                              <stop offset="55%" stop-color="#818CF8" />
+                              <stop offset="100%" stop-color="#34D399" />
+                            </linearGradient>
+                          </defs>
+                          <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="1.2" stroke-dasharray="4 5" />
+                          <circle cx="100" cy="72" r="24" fill="rgba(56,189,248,0.12)" stroke="url(#mshGrad)" stroke-width="2" />
+                          <path d="M56 146c6-22 23-34 44-34s38 12 44 34" fill="rgba(129,140,248,0.10)" stroke="url(#mshGrad)" stroke-width="2" stroke-linecap="round" />
+                          <text x="100" y="79" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="16" font-weight="600" letter-spacing="1.5">MSH</text>
+                          <text x="100" y="168" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="10">sadik.hasan</text>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            <!-- Compact Terminal-Styled profile.json Card -->
+            <div class="w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl shadow-black/35">
+              <!-- Terminal Header Bar -->
+              <div class="flex items-center justify-between border-b border-line bg-elevated px-4 py-2.5">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
+                </div>
+                <span class="font-mono text-xs text-muted">profile.json</span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-[11px] text-status">
+                  <span class="h-1.5 w-1.5 rounded-full bg-status"></span>
+                  <span>active</span>
+                </span>
+              </div>
+
+              <!-- Terminal JSON Snapshot -->
+              <div class="overflow-x-auto p-4 sm:p-5 font-mono text-xs leading-relaxed">
+                <p class="text-muted"><span class="text-accent">$</span> cat profile.json</p>
+                <div class="mt-2.5 space-y-1 text-slate-300">
+                  <p class="text-slate-500">{</p>
+                  <p class="pl-4">
+                    <span class="text-accent">"name"</span>: <span class="text-emerald-300">"Md Sadik Hasan"</span>,
+                  </p>
+                  <p class="pl-4">
+                    <span class="text-accent">"focus"</span>: [
+                    <span class="text-emerald-300">"AI Automation"</span>,
+                    <span class="text-emerald-300">"DevOps"</span>,
+                    <span class="text-emerald-300">"Cloud"</span>
+                    ],
+                  </p>
+                  <p class="pl-4">
+                    <span class="text-accent">"github"</span>: <span class="text-sky-300">"github.com/sadik083"</span>,
+                  </p>
+                  <p class="pl-4">
+                    <span class="text-accent">"status"</span>: <span class="text-emerald-300">"Learning &amp; Building"</span>
+                  </p>
+                  <p class="text-slate-500">}</p>
+                </div>
+                <p class="mt-2.5 flex items-center gap-1 text-muted">
+                  <span class="text-accent">$</span>
+                  <span class="text-slate-400">next-lab</span>
+                  <span class="terminal-cursor inline-block h-3.5 w-1.5 bg-accent" aria-hidden="true"></span>
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. ABOUT & LEARNING FOCUS SECTION
+         ========================================================================= -->
+    <section id="about" class="scroll-mt-20 border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-10 max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent">01 / About</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            About &amp; Learning Focus
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          <!-- Grounded Growth-Oriented Narrative -->
+          <div class="reveal space-y-4 text-base leading-relaxed text-muted lg:col-span-6">
+            <p>
+              I&rsquo;m <span class="font-medium text-ink">Md Sadik Hasan</span>, a Computer Science student building a solid practical foundation across
+              <span class="font-medium text-ink">Python</span>,
+              <span class="font-medium text-ink">AI automation workflows</span>,
+              <span class="font-medium text-ink">DevOps practices</span>, and
+              <span class="font-medium text-ink">cloud fundamentals</span>.
+            </p>
+            <p>
+              As a beginner developer, I focus on learning by doing&mdash;writing small scripts to simplify everyday tasks, exploring how LLM APIs and workflow tools connect services together, and getting comfortable with Linux, Git, and container basics.
+            </p>
+            <p>
+              I care about clear fundamentals, honest progress, and documenting each lab experiment as I grow. Every skill and practice build here represents an active step in my engineering roadmap.
+            </p>
+          </div>
+
+          <!-- 3 Clean Focus Pillar Cards with Subtle Animated Tech Indicators -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-1">
+            <!-- Pillar 1: AI Automation -->
+            <div class="reveal reveal-delay-1 hover-lift rounded-xl border border-line bg-surface p-5 hover:border-line-hover">
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated text-accent">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-n8n"></use></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-ink">AI Automation</h3>
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-accent">
+                      <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                      Workflows
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Combining Python scripts, REST APIs, n8n workflows, and LLM prompts to automate repetitive tasks cleanly.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pillar 2: DevOps Practices -->
+            <div class="reveal reveal-delay-2 hover-lift rounded-xl border border-line bg-surface p-5 hover:border-line-hover">
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated text-indigoAccent">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-cicd"></use></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-ink">DevOps Practices</h3>
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-indigoAccent">
+                      <span class="h-1.5 w-1.5 rounded-full bg-indigoAccent"></span>
+                      Pipelines
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Practicing Linux command-line basics, Git discipline, starter Docker containers, and GitHub Actions CI/CD habits.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pillar 3: Cloud Fundamentals -->
+            <div class="reveal reveal-delay-3 hover-lift rounded-xl border border-line bg-surface p-5 hover:border-line-hover">
+              <div class="flex items-start gap-3.5">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line bg-elevated text-status">
+                  <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-cloud"></use></svg>
+                </div>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-ink">Cloud Fundamentals</h3>
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-status">
+                      <span class="h-1.5 w-1.5 rounded-full bg-status"></span>
+                      Infrastructure
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-muted">
+                    Studying core cloud services, basic networking, access permissions, and how modern apps run reliably online.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         3. SKILLS & TOOLS SECTION (2x2 Grid with Aligned Inline SVG Icons)
+         ========================================================================= -->
+    <section id="skills" class="scroll-mt-20 border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-10 max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent">02 / Toolkit</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Skills &amp; Tools
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            Technologies, languages, and developer tools I am actively learning and practicing through coursework and personal labs.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+          <!-- Category 1: AI & Automation -->
+          <div class="reveal hover-lift rounded-2xl border border-line bg-surface p-6 hover:border-line-hover">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-elevated text-accent">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-ai"></use></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-ink">AI &amp; Automation</h3>
+                <p class="font-mono text-xs text-muted">Workflows, prompts &amp; API automation</p>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-n8n"></use></svg>
+                <span>n8n</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-indigoAccent" aria-hidden="true"><use href="#icon-prompt"></use></svg>
+                <span>Prompt Engineering</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-ai"></use></svg>
+                <span>LLM APIs</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-status" aria-hidden="true"><use href="#icon-cicd"></use></svg>
+                <span>Workflow Automation</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-indigoAccent" aria-hidden="true"><use href="#icon-agent"></use></svg>
+                <span>AI Agents Basics</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Category 2: DevOps & Cloud -->
+          <div class="reveal reveal-delay-1 hover-lift rounded-2xl border border-line bg-surface p-6 hover:border-line-hover">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-elevated text-indigoAccent">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-cloud"></use></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-ink">DevOps &amp; Cloud</h3>
+                <p class="font-mono text-xs text-muted">Containers, pipelines &amp; cloud basics</p>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-status" aria-hidden="true"><use href="#icon-linux"></use></svg>
+                <span>Linux</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-docker"></use></svg>
+                <span>Docker</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-indigoAccent" aria-hidden="true"><use href="#icon-actions"></use></svg>
+                <span>GitHub Actions</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-cloud"></use></svg>
+                <span>Cloud Fundamentals</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-status" aria-hidden="true"><use href="#icon-cicd"></use></svg>
+                <span>CI/CD Concepts</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Category 3: Programming & Scripting -->
+          <div class="reveal hover-lift rounded-2xl border border-line bg-surface p-6 hover:border-line-hover">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-elevated text-status">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-htmlcss"></use></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-ink">Programming &amp; Scripting</h3>
+                <p class="font-mono text-xs text-muted">Core languages &amp; data exchange</p>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-python"></use></svg>
+                <span>Python</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-indigoAccent" aria-hidden="true"><use href="#icon-htmlcss"></use></svg>
+                <span>HTML &amp; CSS</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-status" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+                <span>Bash / CLI Basics</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-api"></use></svg>
+                <span>JSON &amp; REST APIs</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Category 4: Developer Tools -->
+          <div class="reveal reveal-delay-1 hover-lift rounded-2xl border border-line bg-surface p-6 hover:border-line-hover">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-elevated text-accent">
+                <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+              </div>
+              <div>
+                <h3 class="text-base font-semibold text-ink">Developer Tools</h3>
+                <p class="font-mono text-xs text-muted">Daily workflow &amp; testing environment</p>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-accent" aria-hidden="true"><use href="#icon-git"></use></svg>
+                <span>Git</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-slate-200" aria-hidden="true"><use href="#icon-github"></use></svg>
+                <span>GitHub</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-sky-400" aria-hidden="true"><use href="#icon-vscode"></use></svg>
+                <span>VS Code</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-status" aria-hidden="true"><use href="#icon-linux"></use></svg>
+                <span>Terminal / Shell</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 font-mono text-xs text-slate-200 transition-colors hover:border-line-hover">
+                <svg class="h-3.5 w-3.5 text-indigoAccent" aria-hidden="true"><use href="#icon-postman"></use></svg>
+                <span>Postman / API Testing</span>
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         4. PROJECTS / PRACTICE SHOWCASE SECTION
+         ========================================================================= -->
+    <section id="projects" class="scroll-mt-20 border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <!-- Section Header & Category Filter Tabs -->
+        <div class="reveal mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent">03 / Practice Showcase</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Projects &amp; Lab Experiments
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              Honest placeholder cards for practice scripts, AI automation workflows, starter DevOps labs, and upcoming cloud builds.
+            </p>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div role="tablist" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+              class="filter-btn rounded-xl border border-accent/50 bg-accent/15 px-3.5 py-2 text-xs font-medium text-accent transition-colors sm:text-sm"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-filter="ai-automation"
+              aria-pressed="false"
+              class="filter-btn rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-hover hover:text-ink sm:text-sm"
+            >
+              AI Automation
+            </button>
+            <button
+              type="button"
+              data-filter="devops-cloud"
+              aria-pressed="false"
+              class="filter-btn rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-hover hover:text-ink sm:text-sm"
+            >
+              DevOps &amp; Cloud
+            </button>
+            <button
+              type="button"
+              data-filter="practice-scripts"
+              aria-pressed="false"
+              class="filter-btn rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-medium text-muted transition-colors hover:border-line-hover hover:text-ink sm:text-sm"
+            >
+              Practice Scripts
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Beginner/Student Project Cards -->
+        <div id="projects-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Project 1: AI Automation (In Progress) -->
+          <article
+            data-category="ai-automation"
+            class="project-card reveal hover-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 hover:border-line-hover"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-status/30 bg-status/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-status">
+                  <span class="h-1.5 w-1.5 rounded-full bg-status"></span>
+                  In Progress
+                </span>
+                <span class="font-mono text-[11px] text-muted">AI Automation</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">
+                Automated Tech Digest Workflow
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Starter automation workflow combining Python and n8n to collect tech articles and summarize key takeaways with an LLM API.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-python"></use></svg>
+                  <span>Python</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-n8n"></use></svg>
+                  <span>n8n</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-indigoAccent" aria-hidden="true"><use href="#icon-ai"></use></svg>
+                  <span>LLM API</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-medium">
+                <!-- CUSTOMIZE: Update to specific repo URL when published -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-project-detail="tech-digest"
+                  class="project-detail-btn inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Practice Scripts -->
+          <article
+            data-category="practice-scripts"
+            class="project-card reveal reveal-delay-1 hover-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 hover:border-line-hover"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                  <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                  Practice Script
+                </span>
+                <span class="font-mono text-[11px] text-muted">Practice Scripts</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">
+                Linux System Health Check CLI
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Lightweight Bash and Python learning script that checks CPU, memory, and disk space and writes simple local status logs.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-status" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+                  <span>Bash</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-python"></use></svg>
+                  <span>Python</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-status" aria-hidden="true"><use href="#icon-linux"></use></svg>
+                  <span>Linux</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-medium">
+                <!-- CUSTOMIZE: Update to specific repo URL when published -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-project-detail="health-check"
+                  class="project-detail-btn inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: DevOps & Cloud (Lab Experiment) -->
+          <article
+            data-category="devops-cloud"
+            class="project-card reveal reveal-delay-2 hover-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 hover:border-line-hover"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-indigoAccent/35 bg-indigoAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigoAccent">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigoAccent"></span>
+                  Lab Experiment
+                </span>
+                <span class="font-mono text-[11px] text-muted">DevOps &amp; Cloud</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">
+                Dockerized Python Starter Lab
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Hands-on containerization exercise packaging a minimal Python app with a clean Dockerfile and reproducible setup notes.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-docker"></use></svg>
+                  <span>Docker</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-python"></use></svg>
+                  <span>Python</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-status" aria-hidden="true"><use href="#icon-linux"></use></svg>
+                  <span>Linux</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-medium">
+                <!-- CUSTOMIZE: Update to specific repo URL when published -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-project-detail="docker-lab"
+                  class="project-detail-btn inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: AI Automation (Practice Script) -->
+          <article
+            data-category="ai-automation"
+            class="project-card reveal hover-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 hover:border-line-hover"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                  <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+                  Practice Script
+                </span>
+                <span class="font-mono text-[11px] text-muted">AI Automation</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">
+                AI Study Notes Formatter
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Command-line script for turning raw CS lecture notes into clean Markdown outlines and quick self-check prompts.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-python"></use></svg>
+                  <span>Python</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-indigoAccent" aria-hidden="true"><use href="#icon-prompt"></use></svg>
+                  <span>Prompting</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-api"></use></svg>
+                  <span>REST API</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-medium">
+                <!-- CUSTOMIZE: Update to specific repo URL when published -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-project-detail="notes-formatter"
+                  class="project-detail-btn inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: DevOps & Cloud (Lab Experiment) -->
+          <article
+            data-category="devops-cloud"
+            class="project-card reveal reveal-delay-1 hover-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 hover:border-line-hover"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-indigoAccent/35 bg-indigoAccent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigoAccent">
+                  <span class="h-1.5 w-1.5 rounded-full bg-indigoAccent"></span>
+                  Lab Experiment
+                </span>
+                <span class="font-mono text-[11px] text-muted">DevOps &amp; Cloud</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">
+                Portfolio CI/CD Starter Workflow
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Practice repository using GitHub Actions to check static HTML structure and automate deployments on every push.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-indigoAccent" aria-hidden="true"><use href="#icon-actions"></use></svg>
+                  <span>GitHub Actions</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-git"></use></svg>
+                  <span>Git</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-status" aria-hidden="true"><use href="#icon-cicd"></use></svg>
+                  <span>CI/CD</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-medium">
+                <!-- CUSTOMIZE: Update to specific repo URL when published -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-project-detail="portfolio-cicd"
+                  class="project-detail-btn inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: DevOps & Cloud (Planned Build) -->
+          <article
+            data-category="devops-cloud"
+            class="project-card reveal reveal-delay-2 hover-lift flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 hover:border-line-hover"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-500/35 bg-slate-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-slate-300">
+                  <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                  Planned Build
+                </span>
+                <span class="font-mono text-[11px] text-muted">DevOps &amp; Cloud</span>
+              </div>
+              <h3 class="mt-4 text-lg font-semibold text-ink">
+                Cloud Fundamentals Sandbox
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Upcoming lab notebook documenting beginner cloud storage, IAM permissions, and deploying a simple containerized service.
+              </p>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-cloud"></use></svg>
+                  <span>Cloud Basics</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-status" aria-hidden="true"><use href="#icon-linux"></use></svg>
+                  <span>Linux</span>
+                </span>
+                <span class="inline-flex items-center gap-1 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300">
+                  <svg class="h-3 w-3 text-accent" aria-hidden="true"><use href="#icon-docker"></use></svg>
+                  <span>Docker</span>
+                </span>
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs font-medium">
+                <!-- CUSTOMIZE: Update to specific repo URL when published -->
+                <a
+                  href="https://github.com/sadik083"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+                  <span>GitHub</span>
+                </a>
+                <button
+                  type="button"
+                  data-project-detail="cloud-sandbox"
+                  class="project-detail-btn inline-flex items-center gap-1 text-muted transition-colors hover:text-accent"
+                >
+                  <span>Details</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         5. CURRENT ROADMAP / LEARNING MILESTONES SECTION
+         ========================================================================= -->
+    <section id="roadmap" class="scroll-mt-20 border-b border-line">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <!-- Section Header -->
+        <div class="reveal mb-10 max-w-2xl">
+          <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent">04 / Roadmap</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+            Current Roadmap &amp; Milestones
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+            A compact look at the fundamentals I have built, what I am practicing right now, and what I plan to build next.
+          </p>
+        </div>
+
+        <!-- 3-Stage Milestone Track -->
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+          <!-- Stage 1: Foundations Built -->
+          <div class="reveal hover-lift rounded-2xl border border-line bg-surface p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-status">Stage 01</span>
+              <span class="rounded-full border border-status/30 bg-status/10 px-2.5 py-0.5 font-mono text-[11px] text-status">Completed</span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-ink">Foundations Built</h3>
+            <ul class="mt-4 space-y-3 text-sm text-muted">
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-status" aria-hidden="true"><use href="#icon-python"></use></svg>
+                <span>Python programming &amp; scripting basics</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-status" aria-hidden="true"><use href="#icon-htmlcss"></use></svg>
+                <span>HTML &amp; CSS responsive web layouts</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-status" aria-hidden="true"><use href="#icon-git"></use></svg>
+                <span>Git &amp; GitHub version control basics</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-status" aria-hidden="true"><use href="#icon-terminal"></use></svg>
+                <span>Command-line (CLI) navigation habits</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Stage 2: Currently Learning (Active Stage with Subtle Pulsing Indicator) -->
+          <div class="reveal reveal-delay-1 hover-lift rounded-2xl border border-accent/40 bg-elevated/75 p-6 shadow-lg shadow-accent/[0.05]">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Stage 02</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
+                <span class="relative flex h-2 w-2" aria-hidden="true">
+                  <span class="status-pulse-ring absolute inline-flex h-full w-full rounded-full bg-accent"></span>
+                  <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span>
+                </span>
+                In Progress
+              </span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-ink">Currently Learning</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-200">
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#icon-n8n"></use></svg>
+                <span>AI workflow automation with n8n &amp; APIs</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#icon-ai"></use></svg>
+                <span>Structured prompting &amp; LLM integrations</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#icon-linux"></use></svg>
+                <span>Linux fundamentals &amp; Bash scripting</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-accent" aria-hidden="true"><use href="#icon-docker"></use></svg>
+                <span>Docker containers &amp; local dev images</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Stage 3: Building Next -->
+          <div class="reveal reveal-delay-2 hover-lift rounded-2xl border border-line bg-surface p-6">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-indigoAccent">Stage 03</span>
+              <span class="rounded-full border border-line bg-elevated px-2.5 py-0.5 font-mono text-[11px] text-muted">Up Next</span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-ink">Building Next</h3>
+            <ul class="mt-4 space-y-3 text-sm text-muted">
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-indigoAccent" aria-hidden="true"><use href="#icon-actions"></use></svg>
+                <span>Automated CI/CD pipelines with GitHub Actions</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-indigoAccent" aria-hidden="true"><use href="#icon-cloud"></use></svg>
+                <span>Starter cloud labs (storage, IAM &amp; compute)</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-indigoAccent" aria-hidden="true"><use href="#icon-agent"></use></svg>
+                <span>Containerized Python &amp; AI mini-services</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 shrink-0 text-indigoAccent" aria-hidden="true"><use href="#icon-cicd"></use></svg>
+                <span>Documented end-to-end DevOps practice builds</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         6. CONTACT SECTION (Role-Based Hierarchy & Easy Future Expansion)
+         ========================================================================= -->
+    <section id="contact" class="scroll-mt-20">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <div class="reveal rounded-2xl border border-line bg-surface p-6 sm:p-10 lg:p-12">
+          <!-- Section Header -->
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs font-medium uppercase tracking-widest text-accent">05 / Contact</p>
+            <h2 class="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+              Let&rsquo;s Connect
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              Always happy to connect with fellow students, developers, and mentors for learning discussions, collaborative mini-projects, or beginner-friendly opportunities in AI Automation, DevOps, and Cloud.
+            </p>
+          </div>
+
+          <!-- Primary 2x2 Role-Based Contact Cards -->
+          <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+
+            <!-- 1. GitHub (Primary Technical) -->
+            <a
+              href="https://github.com/sadik083"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover-lift group flex flex-col justify-between rounded-xl border border-line bg-elevated p-5 hover:border-accent/55 focus:outline-none focus:ring-2 focus:ring-accent/60"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-slate-100 transition-colors group-hover:border-accent/40 group-hover:text-accent">
+                      <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-github"></use></svg>
+                    </span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-ink">GitHub</h3>
+                      <span class="font-mono text-[11px] text-accent">Primary Technical</span>
+                    </div>
+                  </div>
+                  <svg class="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" aria-hidden="true">
+                    <use href="#icon-external"></use>
+                  </svg>
+                </div>
+
+                <p class="mt-4 break-all font-mono text-xs text-slate-200 sm:text-sm">
+                  github.com/sadik083
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-muted">
+                  Code, Python scripts, AI automation workflows &amp; DevOps/Cloud labs.
+                </p>
+              </div>
+            </a>
+
+            <!-- 2. LinkedIn (Professional & Networking) -->
+            <a
+              href="https://www.linkedin.com/in/md-sadik-hasan-993923418/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover-lift group flex flex-col justify-between rounded-xl border border-line bg-elevated p-5 hover:border-sky-400/55 focus:outline-none focus:ring-2 focus:ring-accent/60"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-sky-400 transition-colors group-hover:border-sky-400/40 group-hover:text-sky-300">
+                      <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+                    </span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-ink">LinkedIn</h3>
+                      <span class="font-mono text-[11px] text-sky-400">Professional &amp; Networking</span>
+                    </div>
+                  </div>
+                  <svg class="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-sky-300" aria-hidden="true">
+                    <use href="#icon-external"></use>
+                  </svg>
+                </div>
+
+                <p class="mt-4 font-mono text-xs text-slate-200 sm:text-sm">
+                  Md Sadik Hasan
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-muted">
+                  Academic milestones, tech networking &amp; internship/career connections.
+                </p>
+              </div>
+            </a>
+
+            <!-- 3. Email (Direct Inquiry + One-Click Copy) -->
+            <div class="hover-lift flex flex-col justify-between rounded-xl border border-line bg-elevated p-5 hover:border-accent/55">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-accent">
+                      <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                    </span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-ink">Email</h3>
+                      <span class="font-mono text-[11px] text-accent">Direct Inquiry</span>
+                    </div>
+                  </div>
+                </div>
+
+                <a
+                  href="mailto:sadikhasan11122@gmail.com"
+                  class="mt-4 block break-all font-mono text-xs text-slate-200 transition-colors hover:text-accent sm:text-sm"
+                >
+                  sadikhasan11122@gmail.com
+                </a>
+                <p class="mt-2 text-xs leading-relaxed text-muted">
+                  Reach out directly for collaborations, learning feedback, or opportunities.
+                </p>
+              </div>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <a
+                  href="mailto:sadikhasan11122@gmail.com"
+                  class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-accent/40 bg-accent/15 px-3.5 py-2 font-mono text-xs font-medium text-accent transition-colors hover:bg-accent/25 focus:outline-none focus:ring-2 focus:ring-accent/60"
+                >
+                  <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                  <span>Send Email</span>
+                </a>
+
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  data-email="sadikhasan11122@gmail.com"
+                  class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-xs font-medium text-ink transition-colors hover:border-line-hover hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent/60"
+                >
+                  <svg id="copy-icon-default" class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-copy"></use></svg>
+                  <svg id="copy-icon-done" class="hidden h-3.5 w-3.5 text-status" aria-hidden="true"><use href="#icon-check"></use></svg>
+                  <span id="copy-email-label">Copy Email</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. WhatsApp (Direct / Quick Connect) -->
+            <div class="hover-lift group flex flex-col justify-between rounded-xl border border-line bg-elevated p-5 hover:border-status/55">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface text-status transition-colors group-hover:border-status/40">
+                      <svg class="h-5 w-5" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                    </span>
+                    <div>
+                      <h3 class="text-sm font-semibold text-ink">WhatsApp</h3>
+                      <span class="font-mono text-[11px] text-status">Direct / Quick Connect</span>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="mt-4 font-mono text-xs text-slate-200 sm:text-sm">
+                  +880 1703-679766
+                </p>
+                <p class="mt-2 text-xs leading-relaxed text-muted">
+                  Fast direct message for quick questions or collaborations.
+                </p>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="https://wa.me/8801703679766"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-status/35 bg-status/10 px-4 py-2 font-mono text-xs font-medium text-status transition-colors hover:border-status/60 hover:bg-status/20 focus:outline-none focus:ring-2 focus:ring-status/60"
+                >
+                  <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                  <span>Message on WhatsApp</span>
+                  <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-external"></use></svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Add future primary contact cards here -->
+
+          </div>
+
+          <!-- Community & Social Strip (Accessible without overshadowing technical/professional links) -->
+          <div class="mt-6 flex flex-col gap-3 rounded-xl border border-line bg-obsidian/60 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-indigoAccent" aria-hidden="true"></span>
+              <span class="font-mono text-xs font-medium uppercase tracking-wider text-muted">Community &amp; Social</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- Facebook -->
+              <a
+                href="https://www.facebook.com/sayan.sadik.143145"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover-lift inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-xs font-medium text-slate-200 hover:border-blue-400/50 hover:text-blue-300 focus:outline-none focus:ring-2 focus:ring-accent/60"
+              >
+                <svg class="h-4 w-4 text-blue-400" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+                <span>Facebook</span>
+                <svg class="h-3.5 w-3.5 text-muted" aria-hidden="true"><use href="#icon-external"></use></svg>
+              </a>
+
+              <!-- Add future social links here (e.g., X / Twitter, YouTube, Kaggle, Medium, Dev.to) -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       MINIMAL FOOTER WITH HORIZONTAL SOCIAL BAR
+       ========================================================================= -->
+  <footer class="border-t border-line bg-obsidian">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 px-4 py-8 text-xs text-muted md:flex-row sm:px-6 lg:px-8">
+      <!-- Copyright & Focus -->
+      <div class="text-center md:text-left">
+        <p class="font-mono text-slate-300">
+          &copy; <span id="current-year">2026</span> Md Sadik Hasan <span class="text-muted">&middot; sadik.hasan</span>
+        </p>
+        <p class="mt-1 font-mono text-[11px] text-muted">
+          AI Automation &middot; DevOps &middot; Cloud
+        </p>
+      </div>
+
+      <!-- Footer Social Bar (All 5 Platforms with Icons & Tooltips) -->
+      <div class="flex flex-wrap items-center justify-center gap-2" aria-label="Footer social links">
+        <a
+          href="https://github.com/sadik083"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub — github.com/sadik083"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-github"></use></svg>
+          <span class="hidden sm:inline">GitHub</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/md-sadik-hasan-993923418/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn — Md Sadik Hasan"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[11px] text-muted transition-colors hover:border-sky-400/50 hover:text-sky-300"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-linkedin"></use></svg>
+          <span class="hidden sm:inline">LinkedIn</span>
+        </a>
+
+        <a
+          href="mailto:sadikhasan11122@gmail.com"
+          aria-label="Email"
+          title="Email — sadikhasan11122@gmail.com"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[11px] text-muted transition-colors hover:border-accent/50 hover:text-accent"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-mail"></use></svg>
+          <span class="hidden sm:inline">Email</span>
+        </a>
+
+        <a
+          href="https://wa.me/8801703679766"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp"
+          title="WhatsApp — +880 1703-679766"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[11px] text-muted transition-colors hover:border-status/50 hover:text-status"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+
+        <a
+          href="https://www.facebook.com/sayan.sadik.143145"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+          title="Facebook — Md Sadik Hasan"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 py-2 font-mono text-[11px] text-muted transition-colors hover:border-blue-400/50 hover:text-blue-300"
+        >
+          <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+          <span class="hidden sm:inline">Facebook</span>
+        </a>
+
+        <!-- Add future social links here -->
+      </div>
+
+      <!-- Back to Top -->
+      <a
+        href="#top"
+        class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 font-mono text-xs text-muted transition-colors hover:border-line-hover hover:text-accent"
+      >
+        <span>Top</span>
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       ACCESSIBLE PROJECT DETAILS MODAL
+       ========================================================================= -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+  >
+    <div class="modal-panel w-full max-w-lg rounded-2xl border border-line bg-surface p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-status" class="inline-block rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+            Status
+          </span>
+          <h3 id="modal-title" class="mt-3 text-xl font-semibold text-ink">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close project details"
+          class="rounded-lg border border-line bg-elevated p-2 text-muted transition-colors hover:border-line-hover hover:text-ink"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p id="modal-summary" class="mt-4 text-sm leading-relaxed text-muted"></p>
+
+      <div class="mt-5 rounded-xl border border-line bg-elevated p-4">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Key Learning Goals</p>
+        <p id="modal-focus" class="mt-1.5 text-sm leading-relaxed text-slate-300"></p>
+      </div>
+
+      <div id="modal-tags" class="mt-4 flex flex-wrap gap-1.5"></div>
+
+      <div class="mt-6 flex items-center justify-end gap-3 border-t border-line pt-4">
+        <button
+          id="close-modal-footer-btn"
+          type="button"
+          class="rounded-lg border border-line bg-elevated px-4 py-2 text-xs font-medium text-ink transition-colors hover:border-line-hover"
+        >
+          Close
+        </button>
+        <a
+          id="modal-github-link"
+          href="https://github.com/sadik083"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-semibold text-obsidian transition-colors hover:bg-sky-300"
+        >
+          <svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-github"></use></svg>
+          <span>View on GitHub</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       LIGHTWEIGHT VANILLA JAVASCRIPT
+       Handles: Mobile drawer, active nav highlighting, local profile photo
+                preview/reset, project filter tabs, project modal, email copy,
+                scroll-reveal observer, and copyright year.
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -----------------------------------------------------------------------
+      // 1. Mobile Navigation Drawer (Hamburger Toggle)
+      // -----------------------------------------------------------------------
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenuState(isOpen) {
+        if (!menuBtn || !mobileMenu) return;
+        mobileMenu.classList.toggle('hidden', !isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (iconOpen) iconOpen.classList.toggle('hidden', isOpen);
+        if (iconClose) iconClose.classList.toggle('hidden', !isOpen);
+      }
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          setMobileMenuState(mobileMenu.classList.contains('hidden'));
+        });
+
+        // Close drawer after tapping any link inside it
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => setMobileMenuState(false));
+        });
+
+        // Reset drawer when screen grows to desktop size
+        window.addEventListener('resize', () => {
+          if (window.innerWidth >= 768) setMobileMenuState(false);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. Active Navigation Highlight (scroll-spy)
+      // -----------------------------------------------------------------------
+      const navLinks = document.querySelectorAll('.nav-link');
+      const spySections = ['about', 'skills', 'projects', 'roadmap', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      if (navLinks.length && spySections.length && 'IntersectionObserver' in window) {
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              navLinks.forEach((link) => {
+                link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id);
+              });
+            });
+          },
+          { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+        );
+        spySections.forEach((sec) => spyObserver.observe(sec));
+      }
+
+      // -----------------------------------------------------------------------
+      // 4. Local Profile Photo Preview & Reset (Preserves src="portfolio.jpg")
+      // -----------------------------------------------------------------------
+      const DEFAULT_PROFILE_IMAGE = 'portfolio.jpg';
+      const photoInput = document.getElementById('photo-upload-input');
+      const photoResetBtn = document.getElementById('photo-reset-btn');
+      const profilePhoto = document.getElementById('profile-photo');
+      const fallbackAvatar = document.getElementById('profile-fallback-avatar');
+      let previewObjectUrl = null;
+
+      if (photoInput && profilePhoto && fallbackAvatar) {
+        photoInput.addEventListener('change', (event) => {
+          const file = event.target.files && event.target.files[0];
+          if (!file || !file.type.startsWith('image/')) return;
+
+          try {
+            if (previewObjectUrl) {
+              URL.revokeObjectURL(previewObjectUrl);
+            }
+            previewObjectUrl = URL.createObjectURL(file);
+            profilePhoto.src = previewObjectUrl;
+            profilePhoto.classList.remove('hidden');
+            fallbackAvatar.classList.add('hidden');
+            if (photoResetBtn) photoResetBtn.classList.remove('hidden');
+          } catch (err) {
+            // Keep existing avatar cleanly if preview fails
+          }
+        });
+      }
+
+      if (photoResetBtn && profilePhoto && fallbackAvatar) {
+        photoResetBtn.addEventListener('click', () => {
+          if (previewObjectUrl) {
+            URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = null;
+          }
+          photoInput.value = '';
+          fallbackAvatar.classList.add('hidden');
+          profilePhoto.classList.remove('hidden');
+          profilePhoto.src = DEFAULT_PROFILE_IMAGE;
+          photoResetBtn.classList.add('hidden');
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 5. Project Category Filter Bar
+      // -----------------------------------------------------------------------
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const selectedCategory = button.getAttribute('data-filter');
+
+          filterButtons.forEach((btn) => {
+            const isActive = btn === button;
+            btn.setAttribute('aria-pressed', String(isActive));
+            if (isActive) {
+              btn.classList.add('border-accent/50', 'bg-accent/15', 'text-accent');
+              btn.classList.remove('border-line', 'bg-surface', 'text-muted');
+            } else {
+              btn.classList.remove('border-accent/50', 'bg-accent/15', 'text-accent');
+              btn.classList.add('border-line', 'bg-surface', 'text-muted');
+            }
+          });
+
+          projectCards.forEach((card) => {
+            const cardCategory = card.getAttribute('data-category');
+            const shouldShow = selectedCategory === 'all' || cardCategory === selectedCategory;
+            card.classList.toggle('hidden', !shouldShow);
+          });
+        });
+      });
+
+      // -----------------------------------------------------------------------
+      // 6. One-Click "Copy Email" Button (Iframe-Safe with Inline Feedback)
+      // -----------------------------------------------------------------------
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+      const copyIconDefault = document.getElementById('copy-icon-default');
+      const copyIconDone = document.getElementById('copy-icon-done');
+      let copyTimeout = null;
+
+      function copyTextSafely(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+        return copied;
+      }
+
+      if (copyEmailBtn && copyEmailLabel) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = copyEmailBtn.getAttribute('data-email') || 'sadikhasan11122@gmail.com';
+          const copied = copyTextSafely(email);
+
+          if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => {});
+          }
+
+          copyEmailLabel.textContent = 'Copied!';
+          if (copyIconDefault) copyIconDefault.classList.add('hidden');
+          if (copyIconDone) copyIconDone.classList.remove('hidden');
+          copyEmailBtn.classList.add('border-status/50', 'text-status');
+          copyEmailBtn.classList.remove('border-line', 'text-ink');
+
+          if (copyTimeout) clearTimeout(copyTimeout);
+          copyTimeout = setTimeout(() => {
+            copyEmailLabel.textContent = 'Copy Email';
+            if (copyIconDefault) copyIconDefault.classList.remove('hidden');
+            if (copyIconDone) copyIconDone.classList.add('hidden');
+            copyEmailBtn.classList.remove('border-status/50', 'text-status');
+            copyEmailBtn.classList.add('border-line', 'text-ink');
+          }, 2200);
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 7. Accessible Project Details Modal with Tool Icons
+      // -----------------------------------------------------------------------
+      const projectDetailsData = {
+        'tech-digest': {
+          title: 'Automated Tech Digest Workflow',
+          status: 'In Progress • AI Automation',
+          summary:
+            'A starter automation pipeline combining Python scripts and n8n to collect selected developer RSS updates, summarize them via an LLM API, and organize a readable daily brief.',
+          focus:
+            'Practicing API authentication, structured prompting, clean JSON parsing, and connecting automated workflow triggers.',
+          tags: [
+            { label: 'Python', icon: 'icon-python', color: 'text-accent' },
+            { label: 'n8n', icon: 'icon-n8n', color: 'text-accent' },
+            { label: 'LLM API', icon: 'icon-ai', color: 'text-indigoAccent' },
+            { label: 'REST APIs', icon: 'icon-api', color: 'text-accent' },
+          ],
+          // CUSTOMIZE: Update to specific repo URL when published
+          github: 'https://github.com/sadik083',
+        },
+        'health-check': {
+          title: 'Linux System Health Check CLI',
+          status: 'Practice Script • Practice Scripts',
+          summary:
+            'A lightweight learning script written with Bash and Python to inspect basic CPU load, RAM usage, and disk availability, saving timestamped entries to a local log file.',
+          focus:
+            'Building fluency with Linux command-line utilities, shell scripting syntax, exit codes, and simple automated checks.',
+          tags: [
+            { label: 'Bash', icon: 'icon-terminal', color: 'text-status' },
+            { label: 'Python', icon: 'icon-python', color: 'text-accent' },
+            { label: 'Linux', icon: 'icon-linux', color: 'text-status' },
+          ],
+          // CUSTOMIZE: Update to specific repo URL when published
+          github: 'https://github.com/sadik083',
+        },
+        'docker-lab': {
+          title: 'Dockerized Python Starter Lab',
+          status: 'Lab Experiment • DevOps & Cloud',
+          summary:
+            'A hands-on containerization lab packaging a simple Python service inside a minimal container image with documented build and run commands.',
+          focus:
+            'Understanding Dockerfile layers, port mapping, environment variables, and reproducible local environments.',
+          tags: [
+            { label: 'Docker', icon: 'icon-docker', color: 'text-accent' },
+            { label: 'Python', icon: 'icon-python', color: 'text-accent' },
+            { label: 'Linux', icon: 'icon-linux', color: 'text-status' },
+          ],
+          // CUSTOMIZE: Update to specific repo URL when published
+          github: 'https://github.com/sadik083',
+        },
+        'notes-formatter': {
+          title: 'AI Study Notes Formatter',
+          status: 'Practice Script • AI Automation',
+          summary:
+            'A simple Python CLI utility designed to read raw class notes and format them into structured Markdown outlines and revision questions using an AI API.',
+          focus:
+            'Working with Python file I/O, prompt design for predictable Markdown output, and graceful API error handling.',
+          tags: [
+            { label: 'Python', icon: 'icon-python', color: 'text-accent' },
+            { label: 'Prompt Engineering', icon: 'icon-prompt', color: 'text-indigoAccent' },
+            { label: 'REST API', icon: 'icon-api', color: 'text-accent' },
+          ],
+          // CUSTOMIZE: Update to specific repo URL when published
+          github: 'https://github.com/sadik083',
+        },
+        'portfolio-cicd': {
+          title: 'Portfolio CI/CD Starter Workflow',
+          status: 'Lab Experiment • DevOps & Cloud',
+          summary:
+            'A practice GitHub Actions workflow configured to run basic checks on static web files and publish updates automatically whenever changes are pushed.',
+          focus:
+            'Learning YAML workflow structure, Git branching discipline, automated validation steps, and continuous deployment concepts.',
+          tags: [
+            { label: 'GitHub Actions', icon: 'icon-actions', color: 'text-indigoAccent' },
+            { label: 'Git', icon: 'icon-git', color: 'text-accent' },
+            { label: 'CI/CD', icon: 'icon-cicd', color: 'text-status' },
+            { label: 'HTML & CSS', icon: 'icon-htmlcss', color: 'text-indigoAccent' },
+          ],
+          // CUSTOMIZE: Update to specific repo URL when published
+          github: 'https://github.com/sadik083',
+        },
+        'cloud-sandbox': {
+          title: 'Cloud Fundamentals Sandbox',
+          status: 'Planned Build • DevOps & Cloud',
+          summary:
+            'An upcoming personal lab notebook covering core cloud building blocks: object storage, least-privilege IAM basics, and hosting a small containerized app.',
+          focus:
+            'Gaining hands-on confidence with cloud security fundamentals, networking terminology, and clear architecture documentation.',
+          tags: [
+            { label: 'Cloud Fundamentals', icon: 'icon-cloud', color: 'text-accent' },
+            { label: 'Linux', icon: 'icon-linux', color: 'text-status' },
+            { label: 'Docker', icon: 'icon-docker', color: 'text-accent' },
+          ],
+          // CUSTOMIZE: Update to specific repo URL when published
+          github: 'https://github.com/sadik083',
+        },
+      };
+
+      const modal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalStatus = document.getElementById('modal-status');
+      const modalSummary = document.getElementById('modal-summary');
+      const modalFocus = document.getElementById('modal-focus');
+      const modalTags = document.getElementById('modal-tags');
+      const modalGithubLink = document.getElementById('modal-github-link');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const closeModalFooterBtn = document.getElementById('close-modal-footer-btn');
+      const detailButtons = document.querySelectorAll('.project-detail-btn');
+      let lastFocusedEl = null;
+
+      function openProjectModal(projectId, triggerEl) {
+        const data = projectDetailsData[projectId];
+        if (!data || !modal) return;
+
+        lastFocusedEl = triggerEl || null;
+        modalTitle.textContent = data.title;
+        modalStatus.textContent = data.status;
+        modalSummary.textContent = data.summary;
+        modalFocus.textContent = data.focus;
+        modalGithubLink.setAttribute('href', data.github);
+
+        // Render tool badges with crisp SVG icons
+        modalTags.innerHTML = '';
+        data.tags.forEach((tag) => {
+          const span = document.createElement('span');
+          span.className = 'inline-flex items-center gap-1.5 rounded-md border border-line bg-elevated px-2.5 py-1 font-mono text-[11px] text-slate-300';
+          span.innerHTML =
+            '<svg class="h-3.5 w-3.5 ' + tag.color + '" aria-hidden="true"><use href="#' + tag.icon + '"></use></svg>' +
+            '<span>' + tag.label + '</span>';
+          modalTags.appendChild(span);
+        });
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        document.body.classList.add('overflow-hidden');
+        if (closeModalBtn) closeModalBtn.focus();
+      }
+
+      function closeProjectModal() {
+        if (!modal || modal.classList.contains('hidden')) return;
+        modal.classList.remove('is-open');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+          if (lastFocusedEl) lastFocusedEl.focus();
+        }, 180);
+      }
+
+      detailButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-project-detail');
+          openProjectModal(id, btn);
+        });
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+      if (closeModalFooterBtn) closeModalFooterBtn.addEventListener('click', closeProjectModal);
+
+      if (modal) {
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) closeProjectModal();
+        });
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeProjectModal();
+          setMobileMenuState(false);
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 8. Lightweight Scroll-Reveal Observer (Respects Reduced Motion)
+      // -----------------------------------------------------------------------
+      const revealEls = document.querySelectorAll('.reveal');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+      }
+    });
+  </script>
+
+  <!-- ===== ADDED: extra animation layer (JS) ===== -->
+  <script id="fx-animations-js">
+/* =====================================================================
+   EXTRA ANIMATION LAYER (additive only). Safe: does nothing if the user
+   prefers reduced motion, and never touches existing logic.
+   ===================================================================== */
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var raf = window.requestAnimationFrame.bind(window);
+
+  /* ---- tag children with an index (used for stagger delays in CSS) ---- */
+  function indexChildren(sel) {
+    document.querySelectorAll(sel).forEach(function (box) {
+      Array.prototype.forEach.call(box.children, function (c, i) { c.style.setProperty('--n', i); });
+    });
+  }
+  indexChildren('.flex-wrap');
+  indexChildren('ul');
+  indexChildren('.hero-grid-bg .space-y-1');
+
+  /* random phase so badges / icons / dots don't pulse in lockstep */
+  document.querySelectorAll('span.rounded-full.border.font-mono, span.h-1\\.5.w-1\\.5.rounded-full').forEach(function (el) {
+    el.style.setProperty('--sd', (Math.random() * 3).toFixed(2) + 's');
+  });
+  document.querySelectorAll('.h-10.w-10.rounded-xl, .h-9.w-9.rounded-lg').forEach(function (el) {
+    el.style.setProperty('--fd', (Math.random() * -4.5).toFixed(2) + 's');
+  });
+
+  /* reveal variants: cards in a grid enter from left / bottom / right */
+  document.querySelectorAll('.grid').forEach(function (grid) {
+    var i = 0;
+    Array.prototype.forEach.call(grid.children, function (c) {
+      if (!c.classList.contains('reveal')) return;
+      var m = i % 3;
+      c.style.setProperty('--rx', m === 0 ? '-46px' : m === 2 ? '46px' : '0px');
+      c.style.setProperty('--ry', m === 1 ? '56px' : '26px');
+      c.style.animationDelay = (m * 90) + 'ms';
+      i++;
+    });
+  });
+
+  /* modal tags are rebuilt on every open: index them as they appear */
+  var modalTags = document.getElementById('modal-tags');
+  if (modalTags && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      Array.prototype.forEach.call(modalTags.children, function (c, i) { c.style.setProperty('--n', i); });
+    }).observe(modalTags, { childList: true });
+  }
+
+  /* ---- scroll progress bar + header shadow ---- */
+  var bar = document.createElement('div');
+  bar.className = 'fx-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var header = document.querySelector('header');
+  var lastScrollY = window.scrollY, scrollTick = false;
+
+  function onScroll() {
+    if (scrollTick) return;
+    scrollTick = true;
+    raf(function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+      if (header) header.classList.toggle('fx-scrolled', window.scrollY > 12);
+      scrollTick = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- pointer state shared by glow / canvas / parallax ---- */
+  var mouse = { x: -9999, y: -9999, nx: 0, ny: 0, active: false };
+  var glow = null, glowPos = { x: 0, y: 0 };
+  if (finePointer) {
+    glow = document.createElement('div');
+    glow.className = 'fx-cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+  }
+
+  document.addEventListener('pointermove', function (e) {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+    mouse.nx = e.clientX / window.innerWidth - 0.5;
+    mouse.ny = e.clientY / window.innerHeight - 0.5;
+    if (!mouse.active) { mouse.active = true; glowPos.x = e.clientX; glowPos.y = e.clientY; if (glow) glow.classList.add('is-on'); }
+
+    /* card spotlight follows the cursor */
+    var card = e.target.closest && e.target.closest('.hover-lift');
+    if (card) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { mouse.active = false; mouse.x = mouse.y = -9999; if (glow) glow.classList.remove('is-on'); });
+
+  /* ---- magnetic hero buttons ---- */
+  if (finePointer) {
+    document.querySelectorAll('.hero-grid-bg a.hover-lift').forEach(function (btn) {
+      btn.classList.add('fx-mag');
+      btn.addEventListener('pointermove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.32;
+        btn.style.translate = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px';
+      });
+      btn.addEventListener('pointerleave', function () { btn.style.translate = '0px 0px'; });
+    });
+  }
+
+  /* ---- click ripple ring + particle burst ---- */
+  var bursts = [];
+  document.addEventListener('pointerdown', function (e) {
+    var ring = document.createElement('span');
+    ring.className = 'fx-ring';
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+    document.body.appendChild(ring);
+    setTimeout(function () { ring.remove(); }, 750);
+    for (var i = 0; i < 12; i++) {
+      var a = Math.random() * Math.PI * 2, s = 1.2 + Math.random() * 3.2;
+      bursts.push({ x: e.clientX, y: e.clientY, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+                    life: 1, c: i % 3 });
+    }
+  }, { passive: true });
+
+  /* ---- background canvas: network of nodes + drifting DevOps glyphs ---- */
+  var cv = document.createElement('canvas');
+  cv.className = 'fx-canvas';
+  cv.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(cv, document.body.firstChild);
+  var ctx = cv.getContext('2d');
+  var COLORS = ['56,189,248', '129,140,248', '52,211,153'];
+  var GLYPH_TEXT = ['{ }', '</>', '$', '>_', '01', '=>', '#!', '[ ]', '&&', 'git', 'n8n', 'yml', 'sh', 'API', 'CI/CD', 'docker'];
+  var W = 0, H = 0, dpr = 1, nodes = [], glyphs = [];
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(26, Math.min(72, Math.round((W * H) / 21000)));
+    nodes = [];
+    for (var i = 0; i < n; i++) {
+      nodes.push({ x: Math.random() * W, y: Math.random() * H,
+                   vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+                   r: 1 + Math.random() * 1.8, c: i % 3 });
+    }
+    var g = W < 640 ? 7 : 14;
+    glyphs = [];
+    for (var j = 0; j < g; j++) {
+      glyphs.push({ t: GLYPH_TEXT[j % GLYPH_TEXT.length], x: Math.random() * W, y: Math.random() * H,
+                    vy: -(0.12 + Math.random() * 0.3), s: 11 + Math.random() * 9, ph: Math.random() * 6.28 });
+    }
+  }
+  var resizeT;
+  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(build, 200); });
+  build();
+
+  /* ---- parallax profile (scroll + pointer) ---- */
+  var profile = document.querySelector('.hero-grid-bg .h-56.w-56');
+  var par = { x: 0, y: 0 };
+
+  var running = !document.hidden;
+  document.addEventListener('visibilitychange', function () { running = !document.hidden; if (running) raf(tick); });
+
+  var time = 0;
+  function tick() {
+    if (!running) return;
+    time += 0.016;
+    var sy = window.scrollY, dsy = sy - lastScrollY; lastScrollY = sy;
+
+    /* canvas */
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.textBaseline = 'middle';
+    for (var gi = 0; gi < glyphs.length; gi++) {
+      var g = glyphs[gi];
+      g.y += g.vy - dsy * 0.05;
+      if (g.y < -30) { g.y = H + 30; g.x = Math.random() * W; }
+      if (g.y > H + 40) g.y = -20;
+      var ga = 0.05 + 0.055 * (Math.sin(time * 0.9 + g.ph) + 1) / 2;
+      ctx.font = g.s + 'px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(148,163,184,' + ga.toFixed(3) + ')';
+      ctx.fillText(g.t, g.x, g.y);
+    }
+
+    for (var i = 0; i < nodes.length; i++) {
+      var p = nodes[i];
+      p.x += p.vx; p.y += p.vy - dsy * p.r * 0.05;
+      if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
+      if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
+
+      var mdx = p.x - mouse.x, mdy = p.y - mouse.y, md = Math.sqrt(mdx * mdx + mdy * mdy);
+      if (md < 150 && md > 0.1) {
+        p.x += (mdx / md) * (150 - md) * 0.012;
+        p.y += (mdy / md) * (150 - md) * 0.012;
+        ctx.strokeStyle = 'rgba(' + COLORS[p.c] + ',' + ((1 - md / 150) * 0.45).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+
+      for (var j = i + 1; j < nodes.length; j++) {
+        var q = nodes[j], dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14400) {
+          ctx.strokeStyle = 'rgba(' + COLORS[p.c] + ',' + ((1 - Math.sqrt(d2) / 120) * 0.2).toFixed(3) + ')';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + COLORS[p.c] + ',0.75)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+
+    for (var b = bursts.length - 1; b >= 0; b--) {
+      var s = bursts[b];
+      s.x += s.vx; s.y += s.vy; s.vx *= 0.95; s.vy *= 0.95; s.life -= 0.025;
+      if (s.life <= 0) { bursts.splice(b, 1); continue; }
+      ctx.fillStyle = 'rgba(' + COLORS[s.c] + ',' + s.life.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(s.x, s.y, 2.2 * s.life + 0.4, 0, 6.283); ctx.fill();
+    }
+
+    /* cursor glow eases toward the pointer */
+    if (glow && mouse.active) {
+      glowPos.x += (mouse.x - glowPos.x) * 0.12;
+      glowPos.y += (mouse.y - glowPos.y) * 0.12;
+      glow.style.transform = 'translate3d(' + glowPos.x.toFixed(1) + 'px,' + glowPos.y.toFixed(1) + 'px,0)';
+    }
+
+    /* hero profile parallax */
+    if (profile && sy < window.innerHeight * 1.4) {
+      var tx = mouse.nx * 18, ty = sy * 0.1 + mouse.ny * 14;
+      par.x += (tx - par.x) * 0.08; par.y += (ty - par.y) * 0.08;
+      profile.style.translate = par.x.toFixed(2) + 'px ' + par.y.toFixed(2) + 'px';
+    }
+
+    raf(tick);
+  }
+  raf(tick);
+})();
+  </script>
+</body>
+</html>
